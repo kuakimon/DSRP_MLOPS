@@ -1,7 +1,7 @@
-# Fijar las versiones; catboost debe ser la misma del uv.lock de DSRP_MLE3
-catboost
-pandas
-joblib
-fastapi
-uvicorn[standard]
-prometheus-client
+catboost==1.2.10
+pandas==3.1.2
+numpy==2.4.6
+joblib==1.6.0
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+prometheus-client==0.26.0
