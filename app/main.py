@@ -6,6 +6,7 @@ from typing import Literal
 import joblib
 import pandas as pd
 from fastapi import FastAPI, Response
+from fastapi.responses import RedirectResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel, Field
 
@@ -39,6 +40,9 @@ class Transaction(BaseModel):
 
 app = FastAPI(title="Fraud detection API", version="1.0.0")
 
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse("/docs")
 
 @app.get("/health")
 def health():
