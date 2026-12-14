@@ -8,5 +8,6 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     out["destTrxAmount"] = out["newbalanceDest"] - out["oldbalanceDest"]
     # Comercios sin saldo: 0, como indica el README de MLE3 para el entrenamiento.
     merchant = out["nameDest"].str.startswith("M")
-    out.loc[merchant, "destTrxAmount"] = 0
+    #out.loc[merchant, "destTrxAmount"] = 0
+    out.loc[merchant, "destTrxAmount"] = float("nan")
     return out

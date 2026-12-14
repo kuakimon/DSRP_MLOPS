@@ -23,7 +23,7 @@ flowchart LR
 | newbalanceDest | float | Saldo del destino después |
 | nameDest | string | Destinatario; si empieza con M es comercio |
 
-Derivadas: `origTrxAmount = newbalanceOrig - oldbalanceOrg`, `destTrxAmount = newbalanceDest - oldbalanceDest` (0 en comercios).
+Derivadas: `origTrxAmount = newbalanceOrig - oldbalanceOrg`, `destTrxAmount = newbalanceDest - oldbalanceDest` (nulo en comercios).
 
 ## c. Flujo end to end, arquitectura y best model
 CatBoost optimizado con Optuna (objetivo F1), umbral 0.5. Seleccionado por F1 en la muestra fuera de tiempo.
