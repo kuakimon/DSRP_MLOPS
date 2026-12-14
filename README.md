@@ -55,3 +55,10 @@ Aplicación: solicitudes, fraudes detectados, latencia, distribución del score,
 ## Enlaces
 - API: https://dsrp-mlops.onrender.com/docs
 - Experimentos MLflow: https://dagshub.com/kevingonzalesc/DSRP_MLOPS.mlflow
+
+## Monitoreo
+![Prometheus](monitoring/capturas/prometheus.png)
+![Grafana](monitoring/capturas/grafana.png)
+![Evidently](monitoring/capturas/evidently.png)
+
+Reporte completo: [reporte_drift.html](monitoring/reporte_drift.html)
