@@ -54,4 +54,4 @@ Aplicación: solicitudes, fraudes detectados, latencia, distribución del score,
 
 ## Enlaces
 - API: https://dsrp-mlops.onrender.com/docs
-- Experimentos MLflow: PENDIENTE
+- Experimentos MLflow: https://dagshub.com/kevingonzalesc/DSRP_MLOPS.mlflow
