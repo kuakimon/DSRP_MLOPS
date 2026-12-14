@@ -1,22 +1,14 @@
-#FROM python:3.12-slim
+FROM python:3.11-slim AS base
+WORKDIR /srv
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app ./app
 
-#WORKDIR /app
+FROM base AS test
+RUN pip install --no-cache-dir pytest httpx
+COPY tests ./tests
+RUN python -m pytest -q
 
-#COPY source/requirements.txt .
-
-#RUN pip install --no-cache-dir -r requirements.txt
-
-#COPY source/ .
-
-#CMD ["python", "train.py"]
-FROM python:3.12-slim
-
-WORKDIR /app
-
-COPY . .
-
-RUN pip install -r source/requirements.txt
-
-EXPOSE 5000
-
-CMD ["python", "source/app.py"]
+FROM base AS final
+EXPOSE 8000
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

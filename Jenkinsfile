@@ -1,67 +1,33 @@
 pipeline {
     agent any
+    triggers { pollSCM('H/2 * * * *') }
+    environment { IMAGE = 'kuakimon/fraude-api' }
 
     stages {
-
-        stage('Install Dependencies') {
+        stage('Test') {
+            steps { sh 'docker build --target test -t fraude-api:test .' }
+        }
+        stage('Build') {
+            steps { sh 'docker build -t $IMAGE:1.0.0 -t $IMAGE:latest .' }
+        }
+        stage('Push Docker Hub') {
             steps {
-                sh '''
-                python3 -m venv venv
-                . venv/bin/activate
-                pip install --upgrade pip
-                pip install -r source/requirements.txt
-                '''
+                withCredentials([usernamePassword(credentialsId: 'dockerhub',
+                        usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
+                    sh '''
+                    echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
+                    docker push $IMAGE:1.0.0
+                    docker push $IMAGE:latest
+                    '''
+                }
             }
         }
-
-        stage('Run Tests') {
+        stage('Deploy Render') {
             steps {
-                sh '''
-                . venv/bin/activate
-                pytest tests/
-                '''
+                withCredentials([string(credentialsId: 'render-deploy-hook', variable: 'HOOK')]) {
+                    sh 'curl -fsS -X POST "$HOOK"'
+                }
             }
-        }
-
-        stage('Train Model') {
-            steps {
-                sh '''
-                . venv/bin/activate
-                python source/train.py
-                '''
-            }
-        }
-        stage('Build Docker Image') {
-            steps {
-                sh 'docker build -t diabetes-model .'
-            }
-        }
-
-        //stage('Run Container') {
-        //    steps {
-        //        sh 'docker run --rm diabetes-model'
-        //    }
-        //}
-        stage('Deploy API') {
-            steps {
-                sh '''
-                docker stop diabetes-api || true
-                docker rm diabetes-api || true
-
-                docker run -d \
-                --name diabetes-api \
-                -p 5000:5000 \
-                --restart unless-stopped \
-                diabetes-model
-            '''
-            }
-        }
-
-    }
-
-    post {
-        success {
-            archiveArtifacts artifacts: 'artifacts/model.pkl', fingerprint: true
         }
     }
 }
