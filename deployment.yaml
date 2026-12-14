@@ -19,7 +19,7 @@ spec:
       containers:
       - name: diabetes-api
 
-        image: cedricbuendia/diabetes-model:latest
+        image: kuakimon/diabetes-model:latest
 
         ports:
         - containerPort: 5000
